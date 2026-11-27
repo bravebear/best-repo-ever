@@ -49,6 +49,12 @@ td.name{min-width:190px}
 .tag.pi{background:var(--accent);color:var(--surface)}
 .tag.co{background:var(--accent-soft);color:var(--accent)}
 .tag.big{background:var(--unk-soft);color:var(--unk)}
+.meter{display:grid;grid-template-columns:58px 70px 34px;align-items:center;gap:6px;font-size:11px;margin-bottom:4px}
+.ml{color:var(--muted)}
+.track{height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.fill{display:block;height:100%;background:var(--unk)}
+.fill.hi{background:var(--yes)} .fill.lo{background:var(--no)}
+.mv{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);align-items:center}
 .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
@@ -73,10 +79,12 @@ td.name{min-width:190px}
 
   <div class="bar" role="group" aria-label="Filters">
     <label for="fAll"><input type="checkbox" id="fAll"> Only bags that meet all 5</label>
-    <label for="fPI"><input type="checkbox" id="fPI"> Can work as a personal item</label>
+    <label for="fPI"><input type="checkbox" id="fPI"> Personal item on 35%+ of airlines</label>
     <label for="fYKK"><input type="checkbox" id="fYKK"> YKK confirmed</label>
     <select id="sort" aria-label="Sort by">
       <option value="brand">Sort: brand</option>
+      <option value="cfit">Sort: best carry-on fit</option>
+      <option value="pfit">Sort: best personal-item fit</option>
       <option value="weight">Sort: lightest first</option>
       <option value="price">Sort: cheapest first</option>
       <option value="vol">Sort: smallest volume first</option>
@@ -88,14 +96,13 @@ td.name{min-width:190px}
     <span><span class="f y">✓</span> has it</span>
     <span><span class="f n">✕</span> doesn't</span>
     <span><span class="f u">?</span> not confirmed, check before buying</span>
-    <span><span class="tag pi">Personal item*</span> 18" tall or less, packed light</span>
-    <span><span class="tag co">Carry-on</span> fits 22×14×9</span>
+    <span><b>Airline fit</b> = share of 160+ airlines the bag's listed size fits, from willmybagfit.com</span>
   </div>
 
   <div class="tablebox">
     <table>
       <thead><tr>
-        <th>Bag</th><th>Volume</th><th>Size (in)</th><th>Weight</th><th>Use as</th>
+        <th>Bag</th><th>Volume</th><th>Size (in)</th><th>Weight</th><th>Airline fit</th>
         <th title="Fully opening clamshell">Clam</th><th title="Luggage handle pass-through">Trolley</th><th title="Water bottle pocket">Bottle</th><th title="Top or side quick pocket for passport/phone">Quick</th><th title="Laptop section">Laptop</th>
         <th>Material</th><th>YKK</th><th>Price (USD)</th><th>Notes</th>
       </tr></thead>
@@ -107,12 +114,11 @@ td.name{min-width:190px}
     <section class="panel">
       <h2>Quick picks</h2>
       <div class="picks">
-        <p><b>Want one bag that's a personal item or a carry-on:</b> Osprey Daylite Expandable 26+6. At 17" tall and 1.85 lb it fits under the seat at 26L, and you can unzip it to 32L when you need a carry-on. It costs about $100. The only feature I couldn't confirm is a top quick pocket.</p>
-        <p><b>Best personal-item bag that meets all 5:</b> Tomtoc Navigator-T66 Liteway 28L (about 2.1 lb, about $90–130, YKK zippers). For a premium build, choose the Aer Travel Pack 4 28L.</p>
-        <p><b>Best value that meets everything:</b> Tomtoc Navigator-T66 (40L). It's light, has YKK zippers on the Liteway version, fits a 17" laptop and costs about half of the premium bags.</p>
-        <p><b>Longest trips, carry-on only:</b> Tortuga Travel Backpack Pro 40L. It's heavy, but it has the best organization and a waterproof sailcloth shell, and it's sized to the 22×14×8 limit.</p>
-        <p><b>Lightest 40L carry-on:</b> Tortuga Lite 40L (about 2.9 lb) or Tomtoc T66 Liteway (about 2.4 lb).</p>
-        <p><b>Cheapest:</b> Tolaccea 40L. It ticks every box, but the zippers aren't YKK, and it gets too big for carry-on once you unzip the expansion.</p>
+        <p><b>Want one bag that's a personal item or a carry-on:</b> Osprey Daylite Expandable 26+6. It fits 98% of airlines as a carry-on and 43% as a personal item, the highest scores here. It weighs 1.85 lb and costs about $100. The only feature I couldn't confirm is a top quick pocket.</p>
+        <p><b>Best personal-item bag that meets all 5:</b> Tomtoc Navigator-T66 Liteway 28L. It fits 98% as a carry-on and 40% as a personal item, weighs about 2.1 lb and costs about $90–130, with YKK zippers. The Aer 28L scores lower (82% and 34%) because it's 8.5" deep.</p>
+        <p><b>Biggest bag that still fits most airlines:</b> Mother Lode Jr (95%), Peak Design 30L (93%), Tortuga Pro 30L (93%) and Tortuga Lite 40L (91%). For a 40L bag, the Lite is the one to pick.</p>
+        <p><b>Watch out:</b> the 22"-tall bags fit far fewer airlines than their "carry-on" labels suggest. The Tortuga Pro 40L fits only 42% of airlines, the Bellroy Transit Plus 21% and the Peak Design 45L 15%. They're fine on most US airlines but often fail in Europe and Asia.</p>
+        <p><b>Cheapest:</b> Tolaccea 40L. It has every feature, but it's 9.3" deep, so it fits only 37% of airlines as a carry-on, and fewer once you expand it.</p>
       </div>
     </section>
 
@@ -159,6 +165,7 @@ td.name{min-width:190px}
     </section>
   </div>
 
+  <p class="foot">How the airline fit was scored: I entered each bag's listed outside size into <a href="https://willmybagfit.com/flightfit">willmybagfit.com Flight Fit</a> (backpack mode, inches) in Nov 2026. It checks the size against 160+ airlines. About a third of airlines don't set a personal-item size ("must fit under the seat"), and the site counts those as a fit for many bags. That's why several 19–21" bags show 33% as a personal item, which really means "only where there's no stated limit". The scores use the bag's packed-full size from the maker, so a soft pack packed lighter may fit more airlines. Weight limits weren't scored. Fyro doesn't publish the Levo's size, so it isn't scored.</p>
   <p class="foot">Sources: brand pages and retailer listings, including <a href="https://www.osprey.com/farpointtm-40-travel-pack-3">Osprey</a>, <a href="https://www.tortugabackpacks.com/pages/travel-backpack-40l-pro-vs-lite">Tortuga</a>, <a href="https://aersf.com/products/travel-pack-3-small?country=US">Aer</a>, <a href="https://www.gearpatrol.com/outdoors/aer-travel-pack-4-remix/">Gear Patrol (Aer TP4)</a>, <a href="https://paktbags.com/products/pakt-one-travel-backpack">Pakt</a>, <a href="https://bellroy.com/products/transit-backpack-plus">Bellroy</a>, <a href="https://www.shopmoment.com/products/peak-design-travel-backpack-30l">Peak Design 30L (Moment)</a>, <a href="https://www.anker.com/products/navigator-t66-travel-laptop-backpack-40l">Tomtoc T66</a>, <a href="https://shop.samsonite.com/backpacks/travel-backpacks/mother-lode-jr-travel-backpack/154256XXXX.html">Samsonite/eBags</a>, <a href="https://travelpro.com/products/maxlite%c2%ae-laptop-backpack">Travelpro</a>, <a href="https://www.thebrokebackpacker.com/?p=895883">Tolaccea review</a> and <a href="https://www.rei.com/">REI</a>. Specs vary between listings and model versions. Confirm on the product page before buying.</p>
 </div>
 
@@ -189,12 +196,16 @@ const BAGS=[
  {brand:"Travelpro",model:"Maxlite Laptop Backpack 33L",vol:33,dims:[18,15,10],lb:3.0,f:[0,1,1,1,1],lap:'16"',mat:"Polyester",ykk:2,p:[98,110],note:"Not a clamshell, so it fails a must-have. 15\" wide and 10\" deep, which is over most personal-item limits."}
 ];
 
-function use(b){if(!b.dims)return '<span class="tag big">Size not published</span>';const[h,w,d]=b.dims;const out=[];
-  if(h<=18&&w<=14&&d<=9)out.push('<span class="tag pi">Personal item*</span>');
-  if(h<=22&&w<=15&&d<=9.5)out.push('<span class="tag co">Carry-on</span>');
-  if(!out.length)out.push('<span class="tag big">Check size</span>');
-  return out.join('');}
-const pi=b=>b.dims&&b.dims[0]<=18&&b.dims[1]<=14&&b.dims[2]<=9;
+// Fit scores from willmybagfit.com Flight Fit (backpack mode, inches), Nov 2026: [carry-on %, personal item %] of 160+ airlines
+const FIT={"18x13x8.5":[82,34],"21.5x13.5x9":[78,33],"21.7x15x9.5":[21,0],"19.7x14.6x7.1":[56,0],"19.8x13.3x7.5":[95,33],
+ "21.7x13.8x9.1":[68,0],"19.5x12.5x9":[81,33],"20.9x13x7.9":[93,33],"22x13x9.5":[15,0],"20.5x12.6x9.3":[37,0],"20.5x13x9":[79,33],
+ "22x14x8":[42,0],"21.7x13.8x7.9":[91,0],"20.5x12.2x7.5":[93,33],"18x15x10":[7,0],"17x12x8":[84,39],"17x13x6.3":[98,43],
+ "19.7x14.2x4.7":[73,0],"17.7x11.8x7.9":[98,40]};
+const fit=b=>b.dims?FIT[b.dims.join('x')]:null;
+const meter=(lbl,v)=>`<div class="meter"><span class="ml">${lbl}</span><span class="track"><span class="fill${v>=80?' hi':v<50?' lo':''}" style="width:${v}%"></span></span><span class="mv">${v}%</span></div>`;
+function use(b){const s=fit(b);if(!s)return '<span class="sub">No published size, so not scored</span>';
+  return meter('Carry-on',s[0])+meter('Personal',s[1]);}
+const pi=b=>{const s=fit(b);return s&&s[1]>=35;};
 const mark=v=>v===1?'<span class="f y" aria-label="yes">✓</span>':v===0?'<span class="f n" aria-label="no">✕</span>':'<span class="f u" aria-label="not confirmed">?</span>';
 const allMet=b=>b.f.every(x=>x===1);
 
@@ -206,7 +217,8 @@ function render(){
   if($('fYKK').checked)list=list.filter(b=>b.ykk===1);
   const s=$('sort').value;
   const W=b=>b.lb??99,P=b=>b.p?b.p[0]:1e4;
-  list.sort((a,b)=>s==='weight'?W(a)-W(b):s==='price'?P(a)-P(b):s==='vol'?a.vol-b.vol:a.brand.localeCompare(b.brand));
+  const C=b=>(fit(b)||[-1,-1]);
+  list.sort((a,b)=>s==='cfit'?C(b)[0]-C(a)[0]:s==='pfit'?C(b)[1]-C(a)[1]||C(b)[0]-C(a)[0]:s==='weight'?W(a)-W(b):s==='price'?P(a)-P(b):s==='vol'?a.vol-b.vol:a.brand.localeCompare(b.brand));
   $('rows').innerHTML=list.map(b=>`<tr class="${b.f.includes(0)?'fail':''}">
     <td class="name"><div class="brand">${b.brand}</div><div class="model">${b.model}</div></td>
     <td class="num">${b.vol}${b.volMax?'–'+b.volMax:''} L</td>
