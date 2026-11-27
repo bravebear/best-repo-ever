@@ -142,14 +142,13 @@ td.name{min-width:190px}
     </section>
 
     <section class="panel">
-      <h2>Other brands worth a look</h2>
+      <h2>Extra brands, now in the chart</h2>
       <ul>
-        <li><b>Thule Aion 40L.</b> Clamshell, luggage pass-through, and a sturdy, weather-resistant build. A good mid-price alternative to Tortuga.</li>
-        <li><b>Cotopaxi Allpa 35L.</b> 22×12×10 in, about 3.3 lb, around $230, with a clamshell and tough TPU-coated fabric. Check it has the bottle pocket and luggage strap you want before buying.</li>
-        <li><b>Minaal Carry-on 3.0 (35L).</b> A premium clamshell bag with good laptop protection and a luggage strap.</li>
-        <li><b>Eagle Creek Tour Travel Pack 40L.</b> Comes in two torso sizes and has a hip belt, which helps if you'll walk with it a lot.</li>
+        <li><b>Minaal Carry-on 3.0:</b> meets all 5, has YKK zippers and fits 91% of airlines as a carry-on. It's the strongest of the four, but at $349 also the most expensive.</li>
+        <li><b>Thule Aion 40L:</b> good value at about $160–210, with a 17" laptop sleeve and a luggage strap. It fits 69% of airlines.</li>
+        <li><b>Eagle Creek Tour 40L:</b> light at about 2.5 lb, and comes in torso sizes. It fits 79% of airlines unexpanded. Several features are unconfirmed.</li>
+        <li><b>Cotopaxi Allpa 35L:</b> 10" deep, so when full it fits only 7% of airlines. Pack it lighter, or skip it if you fly overseas a lot.</li>
       </ul>
-      <p class="sub" style="margin-top:8px">I didn't check these against the full spec list. Confirm the features on the brand pages.</p>
     </section>
 
     <section class="panel">
@@ -188,6 +187,10 @@ const BAGS=[
  {brand:"Osprey",model:"Daylite Expandable Travel Pack 26+6",vol:26,volMax:32,dims:[17,13,6.3],lb:1.85,f:[1,1,1,2,1],lap:'16"',mat:"Recycled polyester",ykk:2,p:[82,110],note:"Suitcase-style full-zip opening and two bottle pockets. Personal item at 26L, small carry-on at 32L. The lightest bag here."},
  {brand:"Bellroy",model:"Lite Travel Pack 30L",vol:30,dims:[19.7,14.2,4.7],lb:2.1,f:[1,2,1,1,1],lap:'16"',mat:"Dura Lite nylon",ykk:2,p:[199,199],note:"Opens flat like a suitcase. Very slim (4.7\" deep), but 19.7\" tall is over most under-seat limits."},
  {brand:"Tomtoc",model:"Navigator-T66 Liteway 28L",vol:28,dims:[17.7,11.8,7.9],lb:2.1,f:[1,1,1,1,1],lap:'16"',mat:"Polyester (1680D recycled PET + 400D)",ykk:1,p:[90,130],note:"Smaller version of the T66. Personal-item sized and very cheap for what you get."},
+ {brand:"Thule",model:"Aion Travel Backpack 40L",vol:40,dims:[20.5,13,9.1],lb:3.2,f:[2,1,2,2,1],lap:'17"',mat:"Recycled waxed P600 polyester canvas, bluesign, PFC-free",ykk:2,p:[158,210],note:"Expandable, with a removable rolltop bag for dirty clothes and lockable zippers. Often on sale."},
+ {brand:"Cotopaxi",model:"Allpa 35L Travel Pack (2025+)",vol:35,dims:[22,12,10],lb:2.4,f:[1,1,1,2,1],lap:'16"',mat:"Recycled polyester, TPU-coated; rain cover included",ykk:2,p:[200,230],note:"The redesign added a luggage strap and bottle pocket, which older Allpas lack. 10\" deep, so it fits few airlines when full."},
+ {brand:"Minaal",model:"Carry-on 3.0 (35L)",vol:35,dims:[21.6,13.7,7.9],lb:3.1,f:[1,1,1,1,1],lap:'16"',mat:"600D / 1200D Picton nylon",ykk:1,p:[349,349],note:"Premium build with a lifetime warranty. Sized to the 55×35×20 cm international limit."},
+ {brand:"Eagle Creek",model:"Tour Travel Pack 40L",vol:40,volMax:45,dims:[20.5,13,8.75],lb:2.5,f:[1,2,2,2,2],lap:'check',mat:"Recycled 420D ripstop nylon + 1000D polyester",ykk:2,p:[225,249],note:"Book-style opening, comes in S/M or M/L torso sizes, and has a hip belt. Expanded it's 10.75\" deep and too big for carry-on."},
  {brand:"Tolaccea",model:"Travel Backpack 40L",vol:40,volMax:50,dims:[20.5,12.6,9.3],lb:3.6,f:[1,1,1,1,1],lap:'15.6–17"',mat:"Water-resistant polyester (GRS recycled)",ykk:2,p:[40,80],note:"Budget Amazon bag with packing cubes and a USB port. Too big for carry-on when expanded."},
  {brand:"Tomtoc",model:"Navigator-T66 40L (and Liteway)",vol:40,dims:[20.5,13,9],lb:2.6,f:[1,1,1,1,1],lap:'17.3"',mat:"1680D recycled PET polyester (Liteway: 1680D + 400D)",ykk:1,p:[130,180],note:"The Liteway version weighs about 2.4 lb and lists YKK zippers. Check which version you're buying."},
  {brand:"Tortuga",model:"Travel Backpack Pro 40L",vol:40,dims:[22,14,8],lb:4.4,f:[1,1,1,1,1],lap:'17"',mat:"Waterproof sailcloth (EPX200 / SHELL200)",ykk:1,p:[319,350],note:"Best organization and hip belt. The heaviest bag here."},
@@ -200,7 +203,8 @@ const BAGS=[
 const FIT={"18x13x8.5":[82,34],"21.5x13.5x9":[78,33],"21.7x15x9.5":[21,0],"19.7x14.6x7.1":[56,0],"19.8x13.3x7.5":[95,33],
  "21.7x13.8x9.1":[68,0],"19.5x12.5x9":[81,33],"20.9x13x7.9":[93,33],"22x13x9.5":[15,0],"20.5x12.6x9.3":[37,0],"20.5x13x9":[79,33],
  "22x14x8":[42,0],"21.7x13.8x7.9":[91,0],"20.5x12.2x7.5":[93,33],"18x15x10":[7,0],"17x12x8":[84,39],"17x13x6.3":[98,43],
- "19.7x14.2x4.7":[73,0],"17.7x11.8x7.9":[98,40]};
+ "19.7x14.2x4.7":[73,0],"17.7x11.8x7.9":[98,40],
+ "20.5x13x9.1":[69,33],"22x12x10":[7,0],"21.6x13.7x7.9":[91,0],"20.5x13x8.75":[79,33]};
 const fit=b=>b.dims?FIT[b.dims.join('x')]:null;
 const meter=(lbl,v)=>`<div class="meter"><span class="ml">${lbl}</span><span class="track"><span class="fill${v>=80?' hi':v<50?' lo':''}" style="width:${v}%"></span></span><span class="mv">${v}%</span></div>`;
 function use(b){const s=fit(b);if(!s)return '<span class="sub">No published size, so not scored</span>';
