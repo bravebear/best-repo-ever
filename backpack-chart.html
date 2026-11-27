@@ -1,0 +1,215 @@
+<title>Backpack Analyzer 28–40L</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: luggage-tag header, filter bar, one wide spec table (scrolls sideways on its own), notes below */
+:root{
+  --bg:#f6f7f5; --surface:#ffffff; --fg:#1b211f; --muted:#5d6763; --line:#dfe3e0;
+  --accent:#1f6f5c; --accent-soft:#e1efe9; --yes:#1f7a4d; --no:#b4412f; --unk:#9a7a1c; --unk-soft:#f6efd9; --no-soft:#f7e3de;
+  --display:"Archivo",system-ui,sans-serif; --body:"Inter",system-ui,sans-serif; --mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#121614; --surface:#1a201d; --fg:#e7ece9; --muted:#9aa5a0; --line:#2c3531;
+  --accent:#5fc3a6; --accent-soft:#1d3029; --yes:#6dd39b; --no:#f08a77; --unk:#e2c467; --unk-soft:#2e2a1b; --no-soft:#35211d; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#121614; --surface:#1a201d; --fg:#e7ece9; --muted:#9aa5a0; --line:#2c3531;
+  --accent:#5fc3a6; --accent-soft:#1d3029; --yes:#6dd39b; --no:#f08a77; --unk:#e2c467; --unk-soft:#2e2a1b; --no-soft:#35211d; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);line-height:1.5}
+.wrap{max-width:1400px;margin:0 auto;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:24px}
+header{display:grid;gap:8px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(28px,4.5vw,44px);line-height:1.05;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-weight:700;font-size:20px;margin:0 0 8px}
+p{margin:0;max-width:72ch}
+.lede{color:var(--muted);font-size:15px}
+.reqs{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.req{font-size:12px;font-family:var(--mono);border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 10px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.bar label{display:flex;align-items:center;gap:6px;font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 10px;cursor:pointer}
+.bar select{font:inherit;font-size:13px;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+.bar input:focus-visible,.bar select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.count{font-family:var(--mono);font-size:12px;color:var(--muted);margin-left:auto}
+.tablebox{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:1180px;font-size:13px}
+th,td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+thead th{position:sticky;top:0;background:var(--surface);font-family:var(--mono);font-weight:500;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+tbody tr:last-child td{border-bottom:none}
+tbody tr.fail td{background:color-mix(in srgb,var(--no-soft) 40%,transparent)}
+td.name{min-width:190px}
+.brand{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.model{font-weight:600;font-size:14px}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sub{color:var(--muted);font-size:12px}
+.f{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:6px;font-weight:700;font-size:12px}
+.f.y{color:var(--yes);background:var(--accent-soft)}
+.f.n{color:var(--no);background:var(--no-soft)}
+.f.u{color:var(--unk);background:var(--unk-soft)}
+.tag{display:inline-block;font-family:var(--mono);font-size:11px;padding:2px 7px;border-radius:5px;white-space:nowrap;margin:0 4px 4px 0}
+.tag.pi{background:var(--accent);color:var(--surface)}
+.tag.co{background:var(--accent-soft);color:var(--accent)}
+.tag.big{background:var(--unk-soft);color:var(--unk)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:12px;color:var(--muted);align-items:center}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.panel ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px}
+.panel table{min-width:0;font-size:13px}
+.panel td,.panel th{padding:6px 8px}
+.picks{display:grid;gap:10px;font-size:14px}
+.picks b{font-family:var(--display)}
+.foot{font-size:12px;color:var(--muted)}
+.foot a{color:var(--accent)}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Travel pack shortlist · 28–40 L · checked Nov 2026</div>
+    <h1>Backpack Analyzer</h1>
+    <p class="lede">Every bag below was checked against your five must-haves. Dimensions are the maker's external measurements in inches (height × width × depth). Weight is the empty bag. Prices are the typical US range seen at the brand and big retailers, and they move with sales.</p>
+    <div class="reqs">
+      <span class="req">Clamshell (fully opening)</span><span class="req">Luggage-handle strap</span><span class="req">Bottle pocket</span><span class="req">Top/side quick pocket</span><span class="req">Laptop section</span>
+    </div>
+  </header>
+
+  <div class="bar" role="group" aria-label="Filters">
+    <label for="fAll"><input type="checkbox" id="fAll"> Only bags that meet all 5</label>
+    <label for="fPI"><input type="checkbox" id="fPI"> Can work as a personal item</label>
+    <label for="fYKK"><input type="checkbox" id="fYKK"> YKK confirmed</label>
+    <select id="sort" aria-label="Sort by">
+      <option value="brand">Sort: brand</option>
+      <option value="weight">Sort: lightest first</option>
+      <option value="price">Sort: cheapest first</option>
+      <option value="vol">Sort: smallest volume first</option>
+    </select>
+    <span class="count" id="count"></span>
+  </div>
+
+  <div class="legend">
+    <span><span class="f y">✓</span> has it</span>
+    <span><span class="f n">✕</span> doesn't</span>
+    <span><span class="f u">?</span> not confirmed, check before buying</span>
+    <span><span class="tag pi">Personal item*</span> 18" tall or less, packed light</span>
+    <span><span class="tag co">Carry-on</span> fits 22×14×9</span>
+  </div>
+
+  <div class="tablebox">
+    <table>
+      <thead><tr>
+        <th>Bag</th><th>Volume</th><th>Size (in)</th><th>Weight</th><th>Use as</th>
+        <th title="Fully opening clamshell">Clam</th><th title="Luggage handle pass-through">Trolley</th><th title="Water bottle pocket">Bottle</th><th title="Top or side quick pocket for passport/phone">Quick</th><th title="Laptop section">Laptop</th>
+        <th>Material</th><th>YKK</th><th>Price (USD)</th><th>Notes</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+
+  <div class="grid2">
+    <section class="panel">
+      <h2>Quick picks</h2>
+      <div class="picks">
+        <p><b>Want one bag that's a personal item or a carry-on:</b> Aer Travel Pack 4 (28L). At 18" tall it's the only one here that fits under-seat limits when packed light, and it still has every feature you listed.</p>
+        <p><b>Best value that meets everything:</b> Tomtoc Navigator-T66 (40L). It's light, has YKK zippers on the Liteway version, fits a 17" laptop and costs about half of the premium bags.</p>
+        <p><b>Longest trips, carry-on only:</b> Tortuga Travel Backpack Pro 40L. It's heavy, but it has the best organization and a waterproof sailcloth shell, and it's sized to the 22×14×8 limit.</p>
+        <p><b>Lightest 40L carry-on:</b> Tortuga Lite 40L (about 2.9 lb) or Tomtoc T66 Liteway (about 2.4 lb).</p>
+        <p><b>Cheapest:</b> Tolaccea 40L. It ticks every box, but the zippers aren't YKK, and it gets too big for carry-on once you unzip the expansion.</p>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Personal item vs carry-on</h2>
+      <p class="sub" style="margin-bottom:8px">Typical US limits. Soft packs squash a little, but depth is what gets checked at the gate.</p>
+      <div style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Airline</th><th>Personal item</th><th>Carry-on</th></tr></thead>
+        <tbody>
+          <tr><td>American</td><td class="num">18×14×8</td><td class="num">22×14×9</td></tr>
+          <tr><td>United</td><td class="num">17×10×9</td><td class="num">22×14×9</td></tr>
+          <tr><td>Southwest</td><td class="num">16.25×13.5×8</td><td class="num">24×16×10</td></tr>
+          <tr><td>JetBlue</td><td class="num">17×13×8</td><td class="num">22×14×9</td></tr>
+          <tr><td>Spirit / Frontier</td><td class="num">18×14×8</td><td class="num">22×14×10 (paid)</td></tr>
+          <tr><td>Delta</td><td>no set size, must fit under seat</td><td class="num">22×14×9</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="sub" style="margin-top:8px">None of the 35–40L bags fit a personal-item limit. For short trips, treat a 28–30L bag as your personal item. For longer trips, carry a 35–40L bag as your carry-on. Check your airline before you fly, since these limits change.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Other brands worth a look</h2>
+      <ul>
+        <li><b>Thule Aion 40L.</b> Clamshell, luggage pass-through, and a sturdy, weather-resistant build. A good mid-price alternative to Tortuga.</li>
+        <li><b>Cotopaxi Allpa 35L.</b> 22×12×10 in, about 3.3 lb, around $230, with a clamshell and tough TPU-coated fabric. Check it has the bottle pocket and luggage strap you want before buying.</li>
+        <li><b>Minaal Carry-on 3.0 (35L).</b> A premium clamshell bag with good laptop protection and a luggage strap.</li>
+        <li><b>Eagle Creek Tour Travel Pack 40L.</b> Comes in two torso sizes and has a hip belt, which helps if you'll walk with it a lot.</li>
+      </ul>
+      <p class="sub" style="margin-top:8px">I didn't check these against the full spec list. Confirm the features on the brand pages.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Notes on your list</h2>
+      <ul>
+        <li><b>Fryo:</b> I couldn't find a travel-backpack brand with this name. If you have a link or a different spelling (for example Fjällräven, whose Färden 40L is a carry-on pack), I'll add it.</li>
+        <li><b>eBags</b> is owned by Samsonite now. The Mother Lode bags are sold as Samsonite. The full-size Mother Lode (about 56L) is too big for your range, so only the Junior is listed.</li>
+        <li><b>Travelpro</b> doesn't make a clamshell travel backpack in this size range. The Maxlite is listed for comparison but fails that requirement.</li>
+        <li><b>Osprey Farpoint 40 and Fairview 40</b> are the same bag. Farpoint has the men's fit and Fairview has the women's fit, with a narrower harness.</li>
+      </ul>
+    </section>
+  </div>
+
+  <p class="foot">Sources: brand pages and retailer listings, including <a href="https://www.osprey.com/farpointtm-40-travel-pack-3">Osprey</a>, <a href="https://www.tortugabackpacks.com/pages/travel-backpack-40l-pro-vs-lite">Tortuga</a>, <a href="https://aersf.com/products/travel-pack-3-small?country=US">Aer</a>, <a href="https://www.gearpatrol.com/outdoors/aer-travel-pack-4-remix/">Gear Patrol (Aer TP4)</a>, <a href="https://paktbags.com/products/pakt-one-travel-backpack">Pakt</a>, <a href="https://bellroy.com/products/transit-backpack-plus">Bellroy</a>, <a href="https://www.shopmoment.com/products/peak-design-travel-backpack-30l">Peak Design 30L (Moment)</a>, <a href="https://www.anker.com/products/navigator-t66-travel-laptop-backpack-40l">Tomtoc T66</a>, <a href="https://shop.samsonite.com/backpacks/travel-backpacks/mother-lode-jr-travel-backpack/154256XXXX.html">Samsonite/eBags</a>, <a href="https://travelpro.com/products/maxlite%c2%ae-laptop-backpack">Travelpro</a>, <a href="https://www.thebrokebackpacker.com/?p=895883">Tolaccea review</a> and <a href="https://www.rei.com/">REI</a>. Specs vary between listings and model versions. Confirm on the product page before buying.</p>
+</div>
+
+<script>
+// f = [clamshell, trolley, bottle, quick pocket, laptop]: 1 yes, 0 no, 2 unconfirmed
+// ykk: 1 confirmed, 2 not stated
+const BAGS=[
+ {brand:"Aer",model:"Travel Pack 4 · 28L",vol:28,dims:[18,13,8.5],lb:3.4,f:[1,1,1,1,1],lap:'16"',mat:"1680D Cordura ballistic nylon (X-Pac / Ultra400X options)",ykk:1,p:[239,289],note:"Newest Aer version. The only bag here that can work as a personal item."},
+ {brand:"Aer",model:"Travel Pack 4 · 35L",vol:35,dims:[21.5,13.5,9],lb:3.8,f:[1,1,1,1,1],lap:'16"',mat:"1680D Cordura ballistic nylon (X-Pac / Ultra400X options)",ykk:1,p:[259,309],note:"Same layout as the 28L with more room. Carry-on only."},
+ {brand:"Bellroy",model:"Transit Backpack Plus 38L",vol:38,dims:[21.7,15,9.5],lb:3.4,f:[1,1,1,1,1],lap:'16"',mat:"Recycled water-resistant woven fabric",ykk:2,p:[339,419],note:"15\" wide, so it runs wider than some carry-on limits when full."},
+ {brand:"Bellroy",model:"Transit Travel Pack Pro 30–38L",vol:30,volMax:38,dims:[19.7,14.6,7.1],lb:3.1,f:[1,2,1,1,1],lap:'16"',mat:"Recycled water-resistant woven fabric",ykk:2,p:[289,319],note:"Zips from 30L to 38L. Slim when unexpanded."},
+ {brand:"eBags (Samsonite)",model:"Mother Lode Jr Travel Backpack",vol:35,volMax:44,dims:[19.8,13.3,7.5],lb:3.2,f:[1,1,2,1,1],lap:'17"',mat:"Polyester",ykk:2,p:[120,200],note:"Adds 1.5\" of depth when expanded. Often on sale."},
+ {brand:"Osprey",model:"Farpoint 40 / Fairview 40",vol:40,dims:[21.7,13.8,9.1],lb:3.3,f:[1,2,2,1,1],lap:'16"',mat:"100% recycled 210D nylon, PFAS-free DWR, bluesign",ykk:2,p:[150,200],note:"Farpoint has the men's fit, Fairview the women's. Stowable harness and hip belt. All-mighty lifetime guarantee."},
+ {brand:"Pakt",model:"One Travel Backpack 35L+ (V3.1)",vol:35,dims:[19.5,12.5,9],lb:3.6,f:[1,1,1,1,1],lap:'16"',mat:"Recycled, water-resistant coated fabric",ykk:1,p:[295,349],note:"Opens like a suitcase. Short and compact for 35L."},
+ {brand:"Peak Design",model:"Travel Backpack 30L",vol:30,volMax:33,dims:[20.9,13,7.9],lb:3.2,f:[1,1,1,1,1],lap:'16"',mat:"100% recycled 400D nylon, weatherproof",ykk:2,p:[230,300],note:"Full back-panel opening. Compresses to 27L or expands to 33L."},
+ {brand:"Peak Design",model:"Travel Backpack 45L (35L mode)",vol:35,volMax:45,dims:[22,13,9.5],lb:4.5,f:[1,1,1,1,1],lap:'16"',mat:"100% recycled 400D nylon, 900D bottom",ykk:2,p:[300,330],note:"Only a carry-on in its 35L setting. At 45L it's too big."},
+ {brand:"Tolaccea",model:"Travel Backpack 40L",vol:40,volMax:50,dims:[20.5,12.6,9.3],lb:3.6,f:[1,1,1,1,1],lap:'15.6–17"',mat:"Water-resistant polyester (GRS recycled)",ykk:2,p:[40,80],note:"Budget Amazon bag with packing cubes and a USB port. Too big for carry-on when expanded."},
+ {brand:"Tomtoc",model:"Navigator-T66 40L (and Liteway)",vol:40,dims:[20.5,13,9],lb:2.6,f:[1,1,1,1,1],lap:'17.3"',mat:"1680D recycled PET polyester (Liteway: 1680D + 400D)",ykk:1,p:[130,180],note:"The Liteway version weighs about 2.4 lb and lists YKK zippers. Check which version you're buying."},
+ {brand:"Tortuga",model:"Travel Backpack Pro 40L",vol:40,dims:[22,14,8],lb:4.4,f:[1,1,1,1,1],lap:'17"',mat:"Waterproof sailcloth (EPX200 / SHELL200)",ykk:1,p:[319,350],note:"Best organization and hip belt. The heaviest bag here."},
+ {brand:"Tortuga",model:"Travel Backpack Lite 40L",vol:40,dims:[21.7,13.8,7.9],lb:2.9,f:[1,2,1,1,1],lap:'16"',mat:"630D Cordura re/cor RN6 nylon",ykk:1,p:[199,250],note:"About 1.5 lb lighter than the Pro, with simpler organization."},
+ {brand:"Tortuga",model:"Travel Backpack Pro 30L",vol:30,dims:[20.5,12.2,7.5],lb:4.0,f:[1,1,1,1,1],lap:'16"',mat:"Waterproof sailcloth (SHELL200)",ykk:1,p:[299,325],note:"Smaller version of the Pro. Still heavy for its size."},
+ {brand:"Travelpro",model:"Maxlite Laptop Backpack 33L",vol:33,dims:[18,15,10],lb:3.0,f:[0,1,1,1,1],lap:'16"',mat:"Polyester",ykk:2,p:[98,110],note:"Not a clamshell, so it fails a must-have. 15\" wide and 10\" deep, which is over most personal-item limits."}
+];
+
+function use(b){const[h,w,d]=b.dims;const out=[];
+  if(h<=18&&w<=14&&d<=9)out.push('<span class="tag pi">Personal item*</span>');
+  if(h<=22&&w<=15&&d<=9.5)out.push('<span class="tag co">Carry-on</span>');
+  if(!out.length)out.push('<span class="tag big">Check size</span>');
+  return out.join('');}
+const pi=b=>b.dims[0]<=18&&b.dims[1]<=14&&b.dims[2]<=9;
+const mark=v=>v===1?'<span class="f y" aria-label="yes">✓</span>':v===0?'<span class="f n" aria-label="no">✕</span>':'<span class="f u" aria-label="not confirmed">?</span>';
+const allMet=b=>b.f.every(x=>x===1);
+
+const $=id=>document.getElementById(id);
+function render(){
+  let list=BAGS.slice();
+  if($('fAll').checked)list=list.filter(allMet);
+  if($('fPI').checked)list=list.filter(pi);
+  if($('fYKK').checked)list=list.filter(b=>b.ykk===1);
+  const s=$('sort').value;
+  list.sort((a,b)=>s==='weight'?a.lb-b.lb:s==='price'?a.p[0]-b.p[0]:s==='vol'?a.vol-b.vol:a.brand.localeCompare(b.brand));
+  $('rows').innerHTML=list.map(b=>`<tr class="${b.f.includes(0)?'fail':''}">
+    <td class="name"><div class="brand">${b.brand}</div><div class="model">${b.model}</div></td>
+    <td class="num">${b.vol}${b.volMax?'–'+b.volMax:''} L</td>
+    <td class="num">${b.dims.join(' × ')}</td>
+    <td class="num">${b.lb.toFixed(1)} lb<div class="sub">${(b.lb*0.4536).toFixed(2)} kg</div></td>
+    <td>${use(b)}</td>
+    ${b.f.map((v,i)=>`<td>${mark(v)}${i===4?`<div class="sub num">${b.lap}</div>`:''}</td>`).join('')}
+    <td style="min-width:180px">${b.mat}</td>
+    <td>${b.ykk===1?'<span class="f y" aria-label="yes">✓</span>':'<span class="f u" aria-label="not stated">?</span>'}</td>
+    <td class="num">$${b.p[0]}–${b.p[1]}</td>
+    <td style="min-width:220px" class="sub">${b.note}</td></tr>`).join('')||'<tr><td colspan="14">No bags match these filters.</td></tr>';
+  $('count').textContent=`${list.length} of ${BAGS.length} bags`;
+}
+['fAll','fPI','fYKK','sort'].forEach(id=>$(id).addEventListener('change',render));
+render();
+</script>
