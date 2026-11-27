@@ -1,4 +1,4 @@
-<title>Backpack Analyzer 28–40L</title>
+<title>Backpack Analyzer 25–40L</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -63,7 +63,7 @@ td.name{min-width:190px}
 
 <div class="wrap">
   <header>
-    <div class="eyebrow">Travel pack shortlist · 28–40 L · checked Nov 2026</div>
+    <div class="eyebrow">Travel pack shortlist · 25–40 L · checked Nov 2026</div>
     <h1>Backpack Analyzer</h1>
     <p class="lede">Every bag below was checked against your five must-haves. Dimensions are the maker's external measurements in inches (height × width × depth). Weight is the empty bag. Prices are the typical US range seen at the brand and big retailers, and they move with sales.</p>
     <div class="reqs">
@@ -107,7 +107,8 @@ td.name{min-width:190px}
     <section class="panel">
       <h2>Quick picks</h2>
       <div class="picks">
-        <p><b>Want one bag that's a personal item or a carry-on:</b> Aer Travel Pack 4 (28L). At 18" tall it's the only one here that fits under-seat limits when packed light, and it still has every feature you listed.</p>
+        <p><b>Want one bag that's a personal item or a carry-on:</b> Osprey Daylite Expandable 26+6. At 17" tall and 1.85 lb it fits under the seat at 26L, and you can unzip it to 32L when you need a carry-on. It costs about $100. The only feature I couldn't confirm is a top quick pocket.</p>
+        <p><b>Best personal-item bag that meets all 5:</b> Tomtoc Navigator-T66 Liteway 28L (about 2.1 lb, about $90–130, YKK zippers). For a premium build, choose the Aer Travel Pack 4 28L.</p>
         <p><b>Best value that meets everything:</b> Tomtoc Navigator-T66 (40L). It's light, has YKK zippers on the Liteway version, fits a 17" laptop and costs about half of the premium bags.</p>
         <p><b>Longest trips, carry-on only:</b> Tortuga Travel Backpack Pro 40L. It's heavy, but it has the best organization and a waterproof sailcloth shell, and it's sized to the 22×14×8 limit.</p>
         <p><b>Lightest 40L carry-on:</b> Tortuga Lite 40L (about 2.9 lb) or Tomtoc T66 Liteway (about 2.4 lb).</p>
@@ -131,7 +132,7 @@ td.name{min-width:190px}
         </tbody>
       </table>
       </div>
-      <p class="sub" style="margin-top:8px">None of the 35–40L bags fit a personal-item limit. For short trips, treat a 28–30L bag as your personal item. For longer trips, carry a 35–40L bag as your carry-on. Check your airline before you fly, since these limits change.</p>
+      <p class="sub" style="margin-top:8px">None of the 35–40L bags fit a personal-item limit. For short trips, use a 25–28L bag that's 18" tall or less as your personal item. For longer trips, carry a 35–40L bag as your carry-on. Check your airline before you fly, since these limits change.</p>
     </section>
 
     <section class="panel">
@@ -148,7 +149,9 @@ td.name{min-width:190px}
     <section class="panel">
       <h2>Notes on your list</h2>
       <ul>
-        <li><b>Fryo:</b> I couldn't find a travel-backpack brand with this name. If you have a link or a different spelling (for example Fjällräven, whose Färden 40L is a carry-on pack), I'll add it.</li>
+        <li><b>Fyro:</b> the Levo 30L and 36L are light clamshells with YKK zippers, a luggage strap and a bottle pocket. Fyro doesn't publish their outside dimensions or fabric.</li>
+        <li><b>No 25–28L bag found from:</b> Tortuga, Pakt (its 25L and 28L bags are duffels), Tolaccea, eBags and Travelpro. Travelpro's smaller backpacks are 16–24L and aren't clamshells.</li>
+        <li><b>Bellroy's</b> Transit Workpack Pro 28L and Venture Ready Pack 26L are commuter packs without a full clamshell, so I left them out.</li>
         <li><b>eBags</b> is owned by Samsonite now. The Mother Lode bags are sold as Samsonite. The full-size Mother Lode (about 56L) is too big for your range, so only the Junior is listed.</li>
         <li><b>Travelpro</b> doesn't make a clamshell travel backpack in this size range. The Maxlite is listed for comparison but fails that requirement.</li>
         <li><b>Osprey Farpoint 40 and Fairview 40</b> are the same bag. Farpoint has the men's fit and Fairview has the women's fit, with a narrower harness.</li>
@@ -172,6 +175,12 @@ const BAGS=[
  {brand:"Pakt",model:"One Travel Backpack 35L+ (V3.1)",vol:35,dims:[19.5,12.5,9],lb:3.6,f:[1,1,1,1,1],lap:'16"',mat:"Recycled, water-resistant coated fabric",ykk:1,p:[295,349],note:"Opens like a suitcase. Short and compact for 35L."},
  {brand:"Peak Design",model:"Travel Backpack 30L",vol:30,volMax:33,dims:[20.9,13,7.9],lb:3.2,f:[1,1,1,1,1],lap:'16"',mat:"100% recycled 400D nylon, weatherproof",ykk:2,p:[230,300],note:"Full back-panel opening. Compresses to 27L or expands to 33L."},
  {brand:"Peak Design",model:"Travel Backpack 45L (35L mode)",vol:35,volMax:45,dims:[22,13,9.5],lb:4.5,f:[1,1,1,1,1],lap:'16"',mat:"100% recycled 400D nylon, 900D bottom",ykk:2,p:[300,330],note:"Only a carry-on in its 35L setting. At 45L it's too big."},
+ {brand:"Fyro",model:"Levo Travel Backpack 30L",vol:30,dims:null,lb:2.3,f:[1,1,1,2,1],lap:'16"',mat:"Not published",ykk:1,p:[269,269],note:"Very light for a clamshell. Fyro doesn't publish outside dimensions, so check them against your airline."},
+ {brand:"Fyro",model:"Levo Travel Backpack 36L",vol:36,dims:null,lb:2.5,f:[1,1,1,2,1],lap:'16"',mat:"Not published",ykk:1,p:[279,279],note:"Same bag as the 30L with more room. Optional hip belt. Zippers aren't water-resistant."},
+ {brand:"Fyro",model:"Citta Backpack 25L",vol:25,dims:[17,12,8],lb:null,f:[2,2,2,2,1],lap:'16"',mat:"Not published",ykk:2,p:null,note:"More of an everyday pack. Personal-item sized, but I couldn't confirm the travel features."},
+ {brand:"Osprey",model:"Daylite Expandable Travel Pack 26+6",vol:26,volMax:32,dims:[17,13,6.3],lb:1.85,f:[1,1,1,2,1],lap:'16"',mat:"Recycled polyester",ykk:2,p:[82,110],note:"Suitcase-style full-zip opening and two bottle pockets. Personal item at 26L, small carry-on at 32L. The lightest bag here."},
+ {brand:"Bellroy",model:"Lite Travel Pack 30L",vol:30,dims:[19.7,14.2,4.7],lb:2.1,f:[1,2,1,1,1],lap:'16"',mat:"Dura Lite nylon",ykk:2,p:[199,199],note:"Opens flat like a suitcase. Very slim (4.7\" deep), but 19.7\" tall is over most under-seat limits."},
+ {brand:"Tomtoc",model:"Navigator-T66 Liteway 28L",vol:28,dims:[17.7,11.8,7.9],lb:2.1,f:[1,1,1,1,1],lap:'16"',mat:"Polyester (1680D recycled PET + 400D)",ykk:1,p:[90,130],note:"Smaller version of the T66. Personal-item sized and very cheap for what you get."},
  {brand:"Tolaccea",model:"Travel Backpack 40L",vol:40,volMax:50,dims:[20.5,12.6,9.3],lb:3.6,f:[1,1,1,1,1],lap:'15.6–17"',mat:"Water-resistant polyester (GRS recycled)",ykk:2,p:[40,80],note:"Budget Amazon bag with packing cubes and a USB port. Too big for carry-on when expanded."},
  {brand:"Tomtoc",model:"Navigator-T66 40L (and Liteway)",vol:40,dims:[20.5,13,9],lb:2.6,f:[1,1,1,1,1],lap:'17.3"',mat:"1680D recycled PET polyester (Liteway: 1680D + 400D)",ykk:1,p:[130,180],note:"The Liteway version weighs about 2.4 lb and lists YKK zippers. Check which version you're buying."},
  {brand:"Tortuga",model:"Travel Backpack Pro 40L",vol:40,dims:[22,14,8],lb:4.4,f:[1,1,1,1,1],lap:'17"',mat:"Waterproof sailcloth (EPX200 / SHELL200)",ykk:1,p:[319,350],note:"Best organization and hip belt. The heaviest bag here."},
@@ -180,12 +189,12 @@ const BAGS=[
  {brand:"Travelpro",model:"Maxlite Laptop Backpack 33L",vol:33,dims:[18,15,10],lb:3.0,f:[0,1,1,1,1],lap:'16"',mat:"Polyester",ykk:2,p:[98,110],note:"Not a clamshell, so it fails a must-have. 15\" wide and 10\" deep, which is over most personal-item limits."}
 ];
 
-function use(b){const[h,w,d]=b.dims;const out=[];
+function use(b){if(!b.dims)return '<span class="tag big">Size not published</span>';const[h,w,d]=b.dims;const out=[];
   if(h<=18&&w<=14&&d<=9)out.push('<span class="tag pi">Personal item*</span>');
   if(h<=22&&w<=15&&d<=9.5)out.push('<span class="tag co">Carry-on</span>');
   if(!out.length)out.push('<span class="tag big">Check size</span>');
   return out.join('');}
-const pi=b=>b.dims[0]<=18&&b.dims[1]<=14&&b.dims[2]<=9;
+const pi=b=>b.dims&&b.dims[0]<=18&&b.dims[1]<=14&&b.dims[2]<=9;
 const mark=v=>v===1?'<span class="f y" aria-label="yes">✓</span>':v===0?'<span class="f n" aria-label="no">✕</span>':'<span class="f u" aria-label="not confirmed">?</span>';
 const allMet=b=>b.f.every(x=>x===1);
 
@@ -196,17 +205,18 @@ function render(){
   if($('fPI').checked)list=list.filter(pi);
   if($('fYKK').checked)list=list.filter(b=>b.ykk===1);
   const s=$('sort').value;
-  list.sort((a,b)=>s==='weight'?a.lb-b.lb:s==='price'?a.p[0]-b.p[0]:s==='vol'?a.vol-b.vol:a.brand.localeCompare(b.brand));
+  const W=b=>b.lb??99,P=b=>b.p?b.p[0]:1e4;
+  list.sort((a,b)=>s==='weight'?W(a)-W(b):s==='price'?P(a)-P(b):s==='vol'?a.vol-b.vol:a.brand.localeCompare(b.brand));
   $('rows').innerHTML=list.map(b=>`<tr class="${b.f.includes(0)?'fail':''}">
     <td class="name"><div class="brand">${b.brand}</div><div class="model">${b.model}</div></td>
     <td class="num">${b.vol}${b.volMax?'–'+b.volMax:''} L</td>
-    <td class="num">${b.dims.join(' × ')}</td>
-    <td class="num">${b.lb.toFixed(1)} lb<div class="sub">${(b.lb*0.4536).toFixed(2)} kg</div></td>
+    <td class="num">${b.dims?b.dims.join(' × '):'<span class="sub">not published</span>'}</td>
+    <td class="num">${b.lb!=null?`${b.lb.toFixed(1)} lb<div class="sub">${(b.lb*0.4536).toFixed(2)} kg</div>`:'<span class="sub">not published</span>'}</td>
     <td>${use(b)}</td>
     ${b.f.map((v,i)=>`<td>${mark(v)}${i===4?`<div class="sub num">${b.lap}</div>`:''}</td>`).join('')}
     <td style="min-width:180px">${b.mat}</td>
     <td>${b.ykk===1?'<span class="f y" aria-label="yes">✓</span>':'<span class="f u" aria-label="not stated">?</span>'}</td>
-    <td class="num">$${b.p[0]}–${b.p[1]}</td>
+    <td class="num">${!b.p?'<span class="sub">check</span>':b.p[0]===b.p[1]?'$'+b.p[0]:`$${b.p[0]}–${b.p[1]}`}</td>
     <td style="min-width:220px" class="sub">${b.note}</td></tr>`).join('')||'<tr><td colspan="14">No bags match these filters.</td></tr>';
   $('count').textContent=`${list.length} of ${BAGS.length} bags`;
 }
